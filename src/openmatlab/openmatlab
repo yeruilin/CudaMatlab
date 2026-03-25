@@ -1,0 +1,87 @@
+#ifndef OPENMATLAB_INCLUDES
+#define OPENMATLAB_INCLUDES
+
+#include<float.h>
+#include <array>
+#include<math.h>
+#include<stdio.h>
+#include<iostream>
+#include<stdlib.h>
+#include<memory>
+#include<string>
+#include<vector>
+#include<assert.h>
+
+#include<cuda_runtime.h>
+#include<cublas_v2.h>
+#include<cufft.h>
+#include<cuComplex.h>
+
+#ifndef MAX_DIMENSION
+#define MAX_DIMENSION 4
+#endif
+
+#ifndef GRID_NUM
+#define GRID_NUM 32
+#endif
+
+#ifndef SHARED_MEMORY_DIM
+#define SHARED_MEMORY_DIM 32
+#endif
+
+#ifndef BLOCK_NUM
+#define BLOCK_NUM 64
+#endif
+
+#ifndef BIG_BLOCK_NUM
+#define BIG_BLOCK_NUM 256
+#endif
+
+#ifndef FLOAT_MIN
+#define FLOAT_MIN -1e6
+#endif
+
+#ifndef FLOAT_MAX
+#define FLOAT_MAX 1e6
+#endif
+
+#ifndef MATRIX_SEED
+#define MATRIX_SEED 0
+#endif
+
+#ifndef CUDA_HOST_DEVICE
+#define CUDA_HOST_DEVICE __forceinline__ __device__ __host__
+#endif
+
+#ifndef CUDA_DEVICE
+#define CUDA_DEVICE __forceinline__ __device__
+#endif
+
+//! \namespace oml namespace for openmatlab classes and functions
+namespace oml
+{
+  // preliminaries
+  #include "oml/config.h"
+  #include "oml/gpuvector.h"
+  #include "oml/span.h"
+  #include "oml/auxilliary.h"
+  #include "oml/complex.h"
+  #include "oml/template.h"
+
+  #include "oml/device_function_pointer.cuh"
+  #include "oml/kernel_function.cuh"
+  #include "oml/util_kernel_function.cuh"
+  
+
+  #ifndef ALL
+  #define ALL span(span::SPAN_ALL,span::SPAN_ALL) //define this macro for slices
+  #endif
+
+  #include "oml/base.h"
+  #include"oml/subbase.h"
+  #include"oml/submatrix.h"
+  #include"oml/matrix.h"
+  #include"oml/util.h"
+}
+
+#endif
